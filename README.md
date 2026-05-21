@@ -4,6 +4,9 @@ Ventura is a modern, cross-platform network and serial communication debugging t
 
 ## Screenshots
 
+### macOS
+![macOS Screenshot](Screenshots/macOS.png)
+
 ### Windows
 ![Windows Screenshot](Screenshots/windows.png)
 
