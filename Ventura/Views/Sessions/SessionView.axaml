@@ -65,8 +65,8 @@
         </Canvas>
         <Grid ColumnDefinitions="300, *">
             <!--  Settings Panel  -->
-            <ScrollViewer Padding="16">
-                <StackPanel Spacing="16">
+            <ScrollViewer>
+                <StackPanel Margin="16" Spacing="16">
                     <Border Classes="card">
                         <StackPanel Spacing="16">
                             <TextBlock FontSize="16"
