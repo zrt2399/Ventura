@@ -1,0 +1,24 @@
+<Application x:Class="Ventura.App"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:Ventura"
+             xmlns:materialIcons="using:Material.Icons.Avalonia"
+             xmlns:viewModels="using:Ventura.ViewModels"
+             xmlns:views="using:Ventura.Views"
+             RequestedThemeVariant="Default">
+    <!--  "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options.  -->
+
+    <Application.Styles>
+        <!--<FluentTheme />-->
+        <SynthoraTheme DensityStyle="Compact" />
+        <materialIcons:MaterialIconStyles />
+        <StyleInclude Source="avares://AvaloniaEdit/Themes/Simple/AvaloniaEdit.xaml" />
+
+        <Style Selector="materialIcons|MaterialIcon">
+            <Setter Property="IconSize" Value="16" />
+        </Style>
+        <Style Selector="materialIcons|MaterialIconText">
+            <Setter Property="IconSize" Value="16" />
+        </Style>
+    </Application.Styles>
+</Application>

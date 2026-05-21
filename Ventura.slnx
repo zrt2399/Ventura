@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/解决方案项/">
+    <File Path="Directory.Packages.props" />
+  </Folder>
+  <Project Path="Ventura.Android/Ventura.Android.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="Ventura.Browser/Ventura.Browser.csproj" />
+  <Project Path="Ventura.Desktop/Ventura.Desktop.csproj" />
+  <Project Path="Ventura.iOS/Ventura.iOS.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="Ventura/Ventura.csproj" />
+</Solution>

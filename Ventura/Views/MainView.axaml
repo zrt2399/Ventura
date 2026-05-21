@@ -1,0 +1,87 @@
+<UserControl x:Class="Ventura.Views.MainView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:dataTemplates="using:Ventura.DataTemplates"
+             xmlns:materialIcons="using:Material.Icons.Avalonia"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:sessionsVm="using:Ventura.ViewModels.Sessions"
+             xmlns:so="https://github.com/zrt2399/synthora"
+             xmlns:views="using:Ventura.Views.Sessions"
+             xmlns:vm="using:Ventura.ViewModels"
+             d:DesignHeight="450"
+             d:DesignWidth="800"
+             x:DataType="vm:MainViewModel"
+             mc:Ignorable="d">
+
+    <Design.DataContext>
+        <!--
+            This only sets the DataContext for the previewer in an IDE,
+            to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs)
+        -->
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+    <Panel Background="{DynamicResource DragTabControlBackgroundBrush}">
+        <DragTabControl Margin="0,4,0,0"
+                        ItemsSource="{Binding Sessions}"
+                        SelectedItem="{Binding SelectedSession}"
+                        TabClosed="{Binding TabClosed}">
+            <DragTabControl.AddButtonFlyout>
+                <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                    <MenuItem Command="{Binding AddTcpServerCommand}"
+                              Header="TCP Server"
+                              Icon="{materialIcons:MaterialIconExt Kind=ServerNetwork}" />
+                    <MenuItem Command="{Binding AddTcpClientCommand}"
+                              Header="TCP Client"
+                              Icon="{materialIcons:MaterialIconExt Kind=Monitor}" />
+                    <MenuItem Command="{Binding AddUdpServerCommand}"
+                              Header="UDP Server"
+                              Icon="{materialIcons:MaterialIconExt Kind=RouterNetwork}" />
+                    <MenuItem Command="{Binding AddUdpClientCommand}"
+                              Header="UDP Client"
+                              Icon="{materialIcons:MaterialIconExt Kind=Laptop}" />
+                    <MenuItem Command="{Binding AddSerialCommand}"
+                              Header="SerialPort"
+                              Icon="{materialIcons:MaterialIconExt Kind=Usb}" />
+                    <MenuItem Header="Settings">
+                        <MenuItem Header="Theme">
+                            <MenuItem Header="Default"
+                                      IsChecked="{Binding ThemeMode, Converter={x:Static SynthoraConverters.Equal}, ConverterParameter={x:Static so:ThemeMode.Default}, Mode=TwoWay}"
+                                      ToggleType="Radio" />
+                            <MenuItem Header="Light"
+                                      IsChecked="{Binding ThemeMode, Converter={x:Static SynthoraConverters.Equal}, ConverterParameter={x:Static so:ThemeMode.Light}, Mode=TwoWay}"
+                                      ToggleType="Radio" />
+                            <MenuItem Header="Dark"
+                                      IsChecked="{Binding ThemeMode, Converter={x:Static SynthoraConverters.Equal}, ConverterParameter={x:Static so:ThemeMode.Dark}, Mode=TwoWay}"
+                                      ToggleType="Radio" />
+                        </MenuItem>
+                        <MenuItem Header="Density Style">
+                            <MenuItem Header="Compact"
+                                      IsChecked="{Binding DensityStyle, Converter={x:Static SynthoraConverters.Equal}, ConverterParameter={x:Static so:DensityStyle.Compact}, Mode=TwoWay}"
+                                      ToggleType="Radio" />
+                            <MenuItem Header="Normal"
+                                      IsChecked="{Binding DensityStyle, Converter={x:Static SynthoraConverters.Equal}, ConverterParameter={x:Static so:DensityStyle.Normal}, Mode=TwoWay}"
+                                      ToggleType="Radio" />
+                        </MenuItem>
+                    </MenuItem>
+                </MenuFlyout>
+            </DragTabControl.AddButtonFlyout>
+
+            <DragTabControl.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding Title}" />
+                </DataTemplate>
+            </DragTabControl.ItemTemplate>
+
+            <DragTabControl.ContentTemplate>
+                <dataTemplates:ViewCacheTemplate>
+                    <DataTemplate DataType="sessionsVm:SessionViewModel">
+                        <views:SessionView />
+                    </DataTemplate>
+                </dataTemplates:ViewCacheTemplate>
+            </DragTabControl.ContentTemplate>
+        </DragTabControl>
+    </Panel>
+
+</UserControl>

@@ -1,0 +1,282 @@
+<UserControl x:Class="Ventura.Views.Sessions.SessionView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:attaches="clr-namespace:Ventura.Attaches"
+             xmlns:avaloniaEdit="clr-namespace:AvaloniaEdit;assembly=AvaloniaEdit"
+             xmlns:communication="clr-namespace:Ventura.Models.Communication"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:materialIcons="using:Material.Icons.Avalonia"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Ventura.ViewModels.Sessions"
+             d:DesignHeight="600"
+             d:DesignWidth="800"
+             x:DataType="vm:SessionViewModel"
+             mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <SolidColorBrush x:Key="CardSurfaceBrush" Color="#C8F7FBFF" />
+                    <SolidColorBrush x:Key="CardBorderBrush" Color="#7AA8C7EA" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="CardSurfaceBrush" Color="#58486A92" />
+                    <SolidColorBrush x:Key="CardBorderBrush" Color="#70A1BFE6" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <Style Selector="Border.card">
+            <!-- <Setter Property="Margin" Value="16" /> -->
+            <Setter Property="Padding" Value="16" />
+            <Setter Property="Background" Value="{DynamicResource CardSurfaceBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="20" />
+            <Setter Property="BoxShadow" Value="0 0 20 0 #3C000000" />
+        </Style>
+    </UserControl.Styles>
+
+    <Panel>
+        <Canvas IsHitTestVisible="False" Opacity="0.8">
+            <Ellipse Canvas.Left="-180"
+                     Canvas.Top="10"
+                     Width="520"
+                     Height="520"
+                     Fill="#56007DFF" />
+            <Ellipse Canvas.Top="50"
+                     Canvas.Right="-180"
+                     Width="460"
+                     Height="460"
+                     Fill="#50A855F7" />
+            <Ellipse Canvas.Left="300"
+                     Canvas.Bottom="-250"
+                     Width="620"
+                     Height="620"
+                     Fill="#44F59E0B" />
+            <Ellipse Canvas.Right="180"
+                     Canvas.Bottom="-220"
+                     Width="560"
+                     Height="560"
+                     Fill="#307B61FF" />
+        </Canvas>
+        <Grid ColumnDefinitions="300, *">
+            <!--  Settings Panel  -->
+            <ScrollViewer Padding="16">
+                <StackPanel Spacing="16">
+                    <Border Classes="card">
+                        <StackPanel Spacing="16">
+                            <TextBlock FontSize="16"
+                                       FontWeight="Bold"
+                                       Text="Connection Settings" />
+
+                            <ContentControl Content="{Binding Channel}">
+                                <ContentControl.DataTemplates>
+                                    <DataTemplate DataType="communication:TcpServerChannel">
+                                        <StackPanel Spacing="16">
+                                            <TextBox IsEnabled="{Binding !IsRunning}"
+                                                     Text="{Binding IpAddress}"
+                                                     TextBoxAttach.Header="Listen IP" />
+                                            <NumericUpDown IsEnabled="{Binding !IsRunning}"
+                                                           Maximum="65535"
+                                                           Minimum="1"
+                                                           TextBoxAttach.Header="Port"
+                                                           Value="{Binding Port}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                    <DataTemplate DataType="communication:TcpClientChannel">
+                                        <StackPanel Spacing="16">
+                                            <TextBox IsEnabled="{Binding !IsRunning}"
+                                                     Text="{Binding ServerIp}"
+                                                     TextBoxAttach.Header="Server IP" />
+                                            <NumericUpDown IsEnabled="{Binding !IsRunning}"
+                                                           Maximum="65535"
+                                                           Minimum="1"
+                                                           TextBoxAttach.Header="Port"
+                                                           Value="{Binding ServerPort}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                    <DataTemplate DataType="communication:UdpServerChannel">
+                                        <StackPanel Spacing="16">
+                                            <TextBox IsEnabled="{Binding !IsRunning}"
+                                                     Text="{Binding LocalIp}"
+                                                     TextBoxAttach.Header="Local IP" />
+                                            <NumericUpDown IsEnabled="{Binding !IsRunning}"
+                                                           Maximum="65535"
+                                                           Minimum="1"
+                                                           TextBoxAttach.Header="Local Port"
+                                                           Value="{Binding LocalPort}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                    <DataTemplate DataType="communication:UdpClientChannel">
+                                        <StackPanel Spacing="16">
+                                            <TextBox IsEnabled="{Binding !IsRunning}"
+                                                     Text="{Binding RemoteIp}"
+                                                     TextBoxAttach.Header="Remote IP" />
+                                            <NumericUpDown IsEnabled="{Binding !IsRunning}"
+                                                           Maximum="65535"
+                                                           Minimum="1"
+                                                           TextBoxAttach.Header="Remote Port"
+                                                           Value="{Binding RemotePort}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                    <DataTemplate DataType="communication:SerialPortChannel">
+                                        <StackPanel Spacing="16">
+                                            <ComboBox HorizontalAlignment="Stretch"
+                                                      DropDownOpened="OnPortNameDropDownOpened"
+                                                      IsEnabled="{Binding !IsRunning}"
+                                                      ItemsSource="{Binding AvailablePortNames}"
+                                                      SelectedItem="{Binding PortName}"
+                                                      TextBoxAttach.Header="COM Port" />
+                                            <NumericUpDown Increment="100"
+                                                           IsEnabled="{Binding !IsRunning}"
+                                                           TextBoxAttach.Header="Baud Rate"
+                                                           Value="{Binding BaudRate}" />
+                                            <NumericUpDown Increment="1"
+                                                           IsEnabled="{Binding !IsRunning}"
+                                                           Maximum="8"
+                                                           Minimum="5"
+                                                           TextBoxAttach.Header="Data Bits"
+                                                           Value="{Binding DataBits}" />
+                                            <ComboBox HorizontalAlignment="Stretch"
+                                                      IsEnabled="{Binding !IsRunning}"
+                                                      ItemsSource="{Binding AvailableParities}"
+                                                      SelectedItem="{Binding Parity}"
+                                                      TextBoxAttach.Header="Parity" />
+                                            <ComboBox HorizontalAlignment="Stretch"
+                                                      IsEnabled="{Binding !IsRunning}"
+                                                      ItemsSource="{Binding AvailableStopBits}"
+                                                      SelectedItem="{Binding StopBits}"
+                                                      TextBoxAttach.Header="Stop Bits" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ContentControl.DataTemplates>
+                            </ContentControl>
+
+                            <Button HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Center"
+                                    Command="{Binding StartCommand}"
+                                    IsVisible="{Binding !Channel.IsRunning}"
+                                    Theme="{DynamicResource SuccessButtonTheme}">
+                                Start
+                            </Button>
+                            <Button HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Center"
+                                    Command="{Binding StopCommand}"
+                                    IsVisible="{Binding Channel.IsRunning}"
+                                    Theme="{DynamicResource DangerButtonTheme}">
+                                Stop
+                            </Button>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Classes="card">
+                        <StackPanel Spacing="16">
+                            <TextBlock FontSize="16"
+                                       FontWeight="Bold"
+                                       Text="Receive Settings" />
+                            <ToggleSwitch Content="Auto Wrap" IsChecked="{Binding AutoWrap}" />
+                            <ToggleSwitch Content="Auto Scroll" IsChecked="{Binding AutoScrollToEnd}" />
+                            <ToggleSwitch Content="Hex Display" IsChecked="{Binding HexDisplay}" />
+                            <ToggleSwitch Content="Show Timestamp" IsChecked="{Binding DisplayTimestamp}" />
+                            <Button HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Center"
+                                    Command="{Binding ClearReceiveCommand}"
+                                    Theme="{DynamicResource WarningButtonTheme}">
+                                Clear Receiver
+                            </Button>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Classes="card">
+                        <StackPanel Spacing="16">
+                            <TextBlock FontSize="16"
+                                       FontWeight="Bold"
+                                       Text="Send Settings" />
+                            <ToggleSwitch Content="Clear after Send" IsChecked="{Binding AutoClearSend}" />
+                            <ToggleSwitch Content="Hex Send" IsChecked="{Binding HexSend}" />
+                            <ToggleSwitch Content="Include Timestamp" IsChecked="{Binding SendTimestamp}" />
+
+                            <ToggleSwitch Content="Auto Send Loop" IsChecked="{Binding AutoSend}" />
+                            <NumericUpDown IsEnabled="{Binding !AutoSend}"
+                                           Minimum="100"
+                                           TextBoxAttach.Header="Interval (ms)"
+                                           Value="{Binding AutoSendIntervalMs}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!--  Main Workspace  -->
+            <Grid Grid.Column="1" RowDefinitions="*, Auto, Auto">
+                <!--  Receiver View  -->
+                <Border Grid.Row="0"
+                        Margin="16"
+                        Classes="card">
+                    <avaloniaEdit:TextEditor attaches:TextEditorAttach.AutoAddContextFlyout="True"
+                                             attaches:TextEditorAttach.AutoScrollToEnd="{Binding AutoScrollToEnd}"
+                                             attaches:TextEditorAttach.UseDefaultOptions="True"
+                                             Document="{Binding ReceiveDocument}"
+                                             IsReadOnly="True"
+                                             ShowLineNumbers="True" />
+                </Border>
+
+                <GridSplitter Grid.Row="1" Height="2" />
+
+                <!--  Sender View  -->
+                <Border Grid.Row="2"
+                        Margin="16"
+                        Classes="card">
+                    <DockPanel VerticalSpacing="16">
+                        <StackPanel DockPanel.Dock="Top"
+                                    Orientation="Horizontal"
+                                    Spacing="16">
+                            <StackPanel.IsVisible>
+                                <MultiBinding Converter="{x:Static BoolConverters.Or}">
+                                    <Binding Path="Channel.IsServer" />
+                                    <Binding Path="Channel.IsRunning" />
+                                </MultiBinding>
+                            </StackPanel.IsVisible>
+                            <StackPanel IsVisible="{Binding Channel.IsServer}" Orientation="Horizontal">
+                                <TextBlock VerticalAlignment="Center" Text="Target: " />
+                                <ComboBox MinWidth="150"
+                                          ItemsSource="{Binding TargetClients}"
+                                          SelectedItem="{Binding SelectedTargetClient}" />
+                            </StackPanel>
+                            <SelectableTextBlock VerticalAlignment="Center" IsVisible="{Binding Channel.IsRunning}">
+                                <Run>LocalEndpoint:</Run>
+                                <Run Text="{Binding LocalEndpoint}" />
+                            </SelectableTextBlock>
+                        </StackPanel>
+                        <Grid ColumnDefinitions="*, Auto" ColumnSpacing="16">
+                            <TextBox MaxHeight="200"
+                                     VerticalAlignment="Stretch"
+                                     AcceptsReturn="True"
+                                     DockPanel.Dock="Left"
+                                     PlaceholderText="Enter text to send..."
+                                     Text="{Binding SendText}"
+                                     TextWrapping="Wrap" />
+                            <Button Grid.Column="1"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    Command="{Binding SendCommand}"
+                                    IsEnabled="{Binding !AutoSend}"
+                                    Theme="{DynamicResource PrimaryButtonTheme}">
+                                <StackPanel>
+                                    <materialIcons:MaterialIcon Width="24"
+                                                                Height="24"
+                                                                HorizontalAlignment="Center"
+                                                                Kind="Send" />
+                                    <TextBlock HorizontalAlignment="Center" Text="SEND" />
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+                    </DockPanel>
+                </Border>
+            </Grid>
+        </Grid>
+    </Panel>
+</UserControl>
