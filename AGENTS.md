@@ -35,4 +35,6 @@ These projects act as the entry point for different platforms, initializing Aval
 4. **Cross-Platform Constraints**: Direct OS-specific APIs should be avoided in the Ventura core project. If a native API is required, define an interface in the core project and implement it in the respective platform heads via dependency injection.
 5. **Avalonia XAML namespaces**: Be cautious with XAML schemas (e.g., xmlns:x, xmlns:vm, xmlns:i) before modifying structures.
 ## Final and Absolute Requirement
-**IMPORTANT: After any code modifications, additions, or structure changes are completed, the project MUST compile successfully. Always build check the code or resolve syntax/reference errors before considering the task finalized.**
+**CRITICAL REQUIREMENT:**
+All modifications or code generations must compile successfully before completing the task. Always run a build to verify compilation when editing multiple files or critical control structures.
+Do not add a newline character at the end of the edited file.
