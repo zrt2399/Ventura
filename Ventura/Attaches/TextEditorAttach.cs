@@ -68,7 +68,7 @@ namespace Ventura.Attaches
                     textEditor.TextArea.ClearValue(TextArea.SelectionBrushProperty);
                     textEditor.ClearValue(TextEditor.SearchResultsBrushProperty);
                 }
-            }, DispatcherPriority.Render);
+            }, DispatcherPriority.Loaded);
         }
 
         private static void OnAutoAddContextFlyoutChanged(AvaloniaPropertyChangedEventArgs<bool> e)
@@ -88,7 +88,7 @@ namespace Ventura.Attaches
                     {
                         textEditor.ContextFlyout = null;
                     }
-                }, DispatcherPriority.Render);
+                }, DispatcherPriority.Loaded);
             }
         }
 
@@ -212,7 +212,7 @@ namespace Ventura.Attaches
 
         private static void ScrollToEnd(TextEditor textEditor)
         {
-            Dispatcher.UIThread.InvokeAsync(textEditor.ScrollToEnd, DispatcherPriority.Render);
+            Dispatcher.UIThread.InvokeAsync(textEditor.ScrollToEnd, DispatcherPriority.Loaded);
         }
     }
 }
