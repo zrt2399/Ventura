@@ -10,6 +10,9 @@ Ventura is a modern, cross-platform network and serial communication debugging t
 ### Windows
 ![Windows Screenshot](Screenshots/windows.png)
 
+### Linux(Ubuntu 22.04)
+![Linux Screenshot](Screenshots/linux.png)
+
 ### Android
 ![Android Screenshot](Screenshots/android.jpg)
 
