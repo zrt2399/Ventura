@@ -10,7 +10,7 @@
 
     <Application.Styles>
         <!--<FluentTheme />-->
-        <SynthoraTheme DensityStyle="Compact" />
+        <SynthoraTheme />
         <materialIcons:MaterialIconStyles />
         <StyleInclude Source="avares://AvaloniaEdit/Themes/Simple/AvaloniaEdit.xaml" />
 

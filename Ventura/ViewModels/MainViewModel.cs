@@ -31,11 +31,8 @@ namespace Ventura.ViewModels
             }
         }
 
-        public DensityStyle DensityStyle { get; set; } = SynthoraTheme.GetCurrentDensity();
-        public void OnDensityStyleChanged()
-        {
-            SynthoraTheme.SetDensity(DensityStyle);
-        }
+        public ThemeDensity ThemeDensity { get; set; } = SynthoraTheme.Current?.ThemeDensity ?? ThemeDensity.Normal;
+        public void OnThemeDensityChanged() => SynthoraTheme.Current?.ThemeDensity = ThemeDensity;
 
         public MainViewModel()
         {

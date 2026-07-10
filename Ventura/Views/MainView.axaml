@@ -16,8 +16,8 @@
 
     <Design.DataContext>
         <!--
-            This only sets the DataContext for the previewer in an IDE,
-            to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs)
+        This only sets the DataContext for the previewer in an IDE,
+        to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs)
         -->
         <vm:MainViewModel />
     </Design.DataContext>
@@ -26,7 +26,7 @@
         <DragTabControl Margin="0,4,0,0"
                         ItemsSource="{Binding Sessions}"
                         SelectedItem="{Binding SelectedSession}"
-                        TabClosed="{Binding TabClosed}">
+                        TabClosedCallback="{Binding TabClosed}">
             <DragTabControl.AddButtonFlyout>
                 <MenuFlyout Placement="BottomEdgeAlignedLeft">
                     <MenuItem Command="{Binding AddTcpServerCommand}"
@@ -58,10 +58,13 @@
                         </MenuItem>
                         <MenuItem Header="Density Style">
                             <MenuItem Header="Compact"
-                                      IsChecked="{Binding DensityStyle, Converter={x:Static SynthoraConverters.Equal}, ConverterParameter={x:Static so:DensityStyle.Compact}, Mode=TwoWay}"
+                                      IsChecked="{Binding ThemeDensity, Converter={x:Static SynthoraConverters.Equal}, ConverterParameter={x:Static so:ThemeDensity.Compact}, Mode=TwoWay}"
                                       ToggleType="Radio" />
                             <MenuItem Header="Normal"
-                                      IsChecked="{Binding DensityStyle, Converter={x:Static SynthoraConverters.Equal}, ConverterParameter={x:Static so:DensityStyle.Normal}, Mode=TwoWay}"
+                                      IsChecked="{Binding ThemeDensity, Converter={x:Static SynthoraConverters.Equal}, ConverterParameter={x:Static so:ThemeDensity.Normal}, Mode=TwoWay}"
+                                      ToggleType="Radio" />
+                            <MenuItem Header="Spacious"
+                                      IsChecked="{Binding ThemeDensity, Converter={x:Static SynthoraConverters.Equal}, ConverterParameter={x:Static so:ThemeDensity.Spacious}, Mode=TwoWay}"
                                       ToggleType="Radio" />
                         </MenuItem>
                     </MenuItem>

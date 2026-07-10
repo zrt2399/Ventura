@@ -156,18 +156,16 @@
                                 </ContentControl.DataTemplates>
                             </ContentControl>
 
-                            <Button HorizontalAlignment="Stretch"
-                                    HorizontalContentAlignment="Center"
+                            <Button Classes="Success"
                                     Command="{Binding StartCommand}"
                                     IsVisible="{Binding !Channel.IsRunning}"
-                                    Theme="{DynamicResource SuccessButtonTheme}">
+                                    Theme="{DynamicResource SolidButtonTheme}">
                                 Start
                             </Button>
-                            <Button HorizontalAlignment="Stretch"
-                                    HorizontalContentAlignment="Center"
+                            <Button Classes="Error"
                                     Command="{Binding StopCommand}"
                                     IsVisible="{Binding Channel.IsRunning}"
-                                    Theme="{DynamicResource DangerButtonTheme}">
+                                    Theme="{DynamicResource SolidButtonTheme}">
                                 Stop
                             </Button>
                         </StackPanel>
@@ -182,10 +180,9 @@
                             <ToggleSwitch Content="Auto Scroll" IsChecked="{Binding AutoScrollToEnd}" />
                             <ToggleSwitch Content="Hex Display" IsChecked="{Binding HexDisplay}" />
                             <ToggleSwitch Content="Show Timestamp" IsChecked="{Binding DisplayTimestamp}" />
-                            <Button HorizontalAlignment="Stretch"
-                                    HorizontalContentAlignment="Center"
+                            <Button Classes="Warning"
                                     Command="{Binding ClearReceiveCommand}"
-                                    Theme="{DynamicResource WarningButtonTheme}">
+                                    Theme="{DynamicResource SolidButtonTheme}">
                                 Clear Receiver
                             </Button>
                         </StackPanel>
@@ -260,11 +257,10 @@
                                      Text="{Binding SendText}"
                                      TextWrapping="Wrap" />
                             <Button Grid.Column="1"
-                                    HorizontalAlignment="Stretch"
-                                    VerticalAlignment="Stretch"
+                                    Classes="Primary"
                                     Command="{Binding SendCommand}"
                                     IsEnabled="{Binding !AutoSend}"
-                                    Theme="{DynamicResource PrimaryButtonTheme}">
+                                    Theme="{DynamicResource SolidButtonTheme}">
                                 <StackPanel>
                                     <materialIcons:MaterialIcon Width="24"
                                                                 Height="24"
