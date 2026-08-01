@@ -2,6 +2,7 @@ using System;
 using System.Runtime.CompilerServices;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Data;
 using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Threading;
@@ -86,7 +87,7 @@ namespace Ventura.Attaches
                     }
                     else
                     {
-                        textEditor.ContextFlyout = null;
+                        textEditor.ClearValue(Control.ContextFlyoutProperty);
                     }
                 }, DispatcherPriority.Loaded);
             }
@@ -102,40 +103,40 @@ namespace Ventura.Attaches
 
         private static void SetContextFlyout(TextEditor textEditor)
         {
-            MenuFlyout menuFlyout = new MenuFlyout();
+            var menuFlyout = new MenuFlyout();
             if (textEditor.IsReadOnly)
             {
                 menuFlyout.Items.Add(GetCopyMenuItem(textEditor));
             }
             else
             {
-                MenuItem cutMenuItem = new MenuItem();
-                cutMenuItem.Header = "剪切";
+                var cutMenuItem = new MenuItem();
+                cutMenuItem[!HeaderedSelectingItemsControl.HeaderProperty] = new DynamicResourceExtension("StringTextFlyoutCutText");
                 cutMenuItem.InputGesture = TextBox.CutGesture;
                 cutMenuItem.Click += (sender, e) => textEditor.Cut();
                 menuFlyout.Items.Add(cutMenuItem);
 
                 menuFlyout.Items.Add(GetCopyMenuItem(textEditor));
 
-                MenuItem pasteMenuItem = new MenuItem();
-                pasteMenuItem.Header = "粘贴";
+                var pasteMenuItem = new MenuItem();
+                pasteMenuItem[!HeaderedSelectingItemsControl.HeaderProperty] = new DynamicResourceExtension("StringTextFlyoutPasteText");
                 pasteMenuItem.InputGesture = TextBox.PasteGesture;
                 pasteMenuItem.Click += (sender, e) => textEditor.Paste();
                 menuFlyout.Items.Add(pasteMenuItem);
             }
-            MenuItem selectAllItem = new MenuItem();
-            selectAllItem.Header = "全选";
+            var selectAllItem = new MenuItem();
+            selectAllItem[!HeaderedSelectingItemsControl.HeaderProperty] = new DynamicResourceExtension("StringTextFlyoutSelectAllText");
             selectAllItem.InputGesture = GestureUtils.SelectAllGesture;
             selectAllItem.Click += (sender, e) => textEditor.SelectAll();
             menuFlyout.Items.Add(selectAllItem);
-            textEditor.ContextFlyout = menuFlyout;
+            textEditor.SetCurrentValue(Control.ContextFlyoutProperty, menuFlyout);
         }
 
         private static MenuItem GetCopyMenuItem(TextEditor textEditor)
         {
-            MenuItem copyMenuItem = new MenuItem();
+            var copyMenuItem = new MenuItem();
             copyMenuItem[!MenuItem.IconProperty] = new DynamicResourceExtension("TextCopyIcon");
-            copyMenuItem.Header = "复制";
+            copyMenuItem[!HeaderedSelectingItemsControl.HeaderProperty] = new DynamicResourceExtension("StringTextFlyoutCopyText");
             copyMenuItem.InputGesture = TextBox.CopyGesture;
             copyMenuItem.Click += (sender, e) => textEditor.Copy();
             return copyMenuItem;

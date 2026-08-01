@@ -30,18 +30,17 @@
 
     <UserControl.Styles>
         <Style Selector="Border.card">
-            <!-- <Setter Property="Margin" Value="16" /> -->
             <Setter Property="Padding" Value="16" />
             <Setter Property="Background" Value="{DynamicResource CardSurfaceBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="20" />
+            <Setter Property="CornerRadius" Value="16" />
             <Setter Property="BoxShadow" Value="0 0 20 0 #3C000000" />
         </Style>
     </UserControl.Styles>
 
     <Panel>
-        <Canvas IsHitTestVisible="False" Opacity="0.8">
+        <Canvas IsHitTestVisible="False">
             <Ellipse Canvas.Left="-180"
                      Canvas.Top="10"
                      Width="520"
@@ -227,7 +226,7 @@
                 <Border Grid.Row="2"
                         Margin="16"
                         Classes="card">
-                    <DockPanel VerticalSpacing="16">
+                    <DockPanel ClipToBounds="True" VerticalSpacing="16">
                         <StackPanel DockPanel.Dock="Top"
                                     Orientation="Horizontal"
                                     Spacing="16">
