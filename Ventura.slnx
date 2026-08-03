@@ -1,5 +1,5 @@
 <Solution>
-  <Folder Name="/解决方案项/">
+  <Folder Name="/Solution Files/">
     <File Path="Directory.Packages.props" />
   </Folder>
   <Project Path="Ventura.Android/Ventura.Android.csproj">

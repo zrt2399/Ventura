@@ -55,7 +55,6 @@ namespace Ventura.Attaches
                 {
                     textEditor.Options.AllowScrollBelowDocument = false;
                     textEditor.TextArea.SelectionCornerRadius = 0;
-
                     textEditor.TextArea[!TextArea.SelectionBorderProperty] = new DynamicResourceExtension("TextEditorTextAreaSelectionBorder");
                     textEditor.TextArea[!TextArea.SelectionBrushProperty] = new DynamicResourceExtension("TextEditorTextAreaSelectionBrush");
                     textEditor.TextArea[!TextArea.SelectionForegroundProperty] = new DynamicResourceExtension("TextEditorTextAreaSelectionForeground");
@@ -64,6 +63,7 @@ namespace Ventura.Attaches
                 else
                 {
                     textEditor.Options.AllowScrollBelowDocument = true;
+                    textEditor.TextArea.ClearValue(TextArea.SelectionCornerRadiusProperty);
                     textEditor.TextArea.ClearValue(TextArea.SelectionCornerRadiusProperty);
                     textEditor.TextArea.ClearValue(TextArea.SelectionForegroundProperty);
                     textEditor.TextArea.ClearValue(TextArea.SelectionBrushProperty);
