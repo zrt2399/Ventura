@@ -126,7 +126,7 @@ namespace Ventura.Attaches
             }
             var selectAllItem = new MenuItem();
             selectAllItem[!HeaderedSelectingItemsControl.HeaderProperty] = new DynamicResourceExtension("StringTextFlyoutSelectAllText");
-            selectAllItem.InputGesture = GestureUtils.SelectAllGesture;
+            selectAllItem.InputGesture = KeyGestureUtils.SelectAll;
             selectAllItem.Click += (sender, e) => textEditor.SelectAll();
             menuFlyout.Items.Add(selectAllItem);
             textEditor.SetCurrentValue(Control.ContextFlyoutProperty, menuFlyout);

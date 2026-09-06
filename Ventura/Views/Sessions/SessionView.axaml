@@ -17,12 +17,12 @@
         <ResourceDictionary>
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Default">
-                    <SolidColorBrush x:Key="CardSurfaceBrush" Color="#C8F7FBFF" />
+                    <SolidColorBrush x:Key="CardSurfaceBrush" Color="#B8FBFDFF" />
                     <SolidColorBrush x:Key="CardBorderBrush" Color="#7AA8C7EA" />
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
-                    <SolidColorBrush x:Key="CardSurfaceBrush" Color="#58486A92" />
-                    <SolidColorBrush x:Key="CardBorderBrush" Color="#70A1BFE6" />
+                    <SolidColorBrush x:Key="CardSurfaceBrush" Color="#E0212223" />
+                    <SolidColorBrush x:Key="CardBorderBrush" Color="#904A525B" />
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
         </ResourceDictionary>
@@ -35,33 +35,12 @@
             <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="16" />
-            <Setter Property="BoxShadow" Value="0 0 20 0 #3C000000" />
+            <Setter Property="BoxShadow" Value="0 4 20 0 #2C000000" />
         </Style>
     </UserControl.Styles>
 
     <Panel>
-        <Canvas IsHitTestVisible="False">
-            <Ellipse Canvas.Left="-180"
-                     Canvas.Top="10"
-                     Width="520"
-                     Height="520"
-                     Fill="#56007DFF" />
-            <Ellipse Canvas.Top="50"
-                     Canvas.Right="-180"
-                     Width="460"
-                     Height="460"
-                     Fill="#50A855F7" />
-            <Ellipse Canvas.Left="300"
-                     Canvas.Bottom="-250"
-                     Width="620"
-                     Height="620"
-                     Fill="#44F59E0B" />
-            <Ellipse Canvas.Right="180"
-                     Canvas.Bottom="-220"
-                     Width="560"
-                     Height="560"
-                     Fill="#307B61FF" />
-        </Canvas>
+        <GlowBackground />
         <Grid ColumnDefinitions="300, *">
             <!--  Settings Panel  -->
             <ScrollViewer>
